@@ -168,7 +168,7 @@ class SVGWriter(DotWriter):
 
         # convert to svg
         svg = subprocess.run(
-            "dot -Tsvg", shell=True, stdout=subprocess.PIPE, input=self.outstream.getvalue().encode()
+            ["dot", "-Tsvg"], stdout=subprocess.PIPE, input=self.outstream.getvalue().encode()
         ).stdout.decode()
 
         if self.output:
