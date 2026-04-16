@@ -24,6 +24,7 @@ Options are
 - **:zoomable:** (boolean flag): enables users to zoom and pan callgraph
 ```
 """
+import importlib
 import re
 from typing import Any
 
@@ -67,7 +68,7 @@ class CallgraphDirective(SphinxDirective):
         base_name = func_name.split(".")[0]
         if len(func_name.split(".")) == 1:
             func_name = None
-        base_path = __import__(base_name).__path__[0]
+        base_path = importlib.import_module(base_name).__path__[0]
 
         direction = "vertical"
         if "direction" in self.options:
